@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Albert Ainstein | Vestimentas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">HA</div>
+      <div>
+        <h1>Hospital Albert Ainstein</h1>
+        <p>Sistema de Vestimentas • Distrito Paulista RP</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">GESTÃO DE UNIFORMES</span>
+        <h2>Catálogo de vestimentas</h2>
+        <p>Cadastre fotos, nomes e binds/comandos dos uniformes utilizados pela equipe hospitalar.</p>
+      </div>
+      <button class="primary-btn" id="openFormBtn">+ Nova vestimenta</button>
+    </section>
+
+    <section class="toolbar">
+      <input type="search" id="searchInput" placeholder="Pesquisar por nome, setor ou bind..." />
+      <select id="filterSetor">
+        <option value="">Todos os setores</option>
+        <option>Diretoria</option>
+        <option>Médico</option>
+        <option>Enfermagem</option>
+        <option>SAMU</option>
+        <option>Resgate</option>
+        <option>Administrativo</option>
+        <option>Outros</option>
+      </select>
+    </section>
+
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon">＋</div>
+      <h3>Nenhuma vestimenta cadastrada</h3>
+      <p>Clique em “Nova vestimenta” para adicionar seu primeiro uniforme.</p>
+    </section>
+
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <div class="modal hidden" id="formModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="badge">CADASTRO</span>
+          <h2 id="modalTitle">Nova vestimenta</h2>
+        </div>
+        <button class="icon-btn" id="closeFormBtn">✕</button>
+      </div>
+
+      <form id="outfitForm">
+        <input type="hidden" id="editId" />
+
+        <div class="form-grid">
+          <label>
+            Nome da vestimenta
+            <input id="nome" type="text" placeholder="Ex.: Uniforme Médico 01" required />
+          </label>
+
+          <label>
+            Setor
+            <select id="setor" required>
+              <option value="">Selecione...</option>
+              <option>Diretoria</option>
+              <option>Médico</option>
+              <option>Enfermagem</option>
+              <option>SAMU</option>
+              <option>Resgate</option>
+              <option>Administrativo</option>
+              <option>Outros</option>
+            </select>
+          </label>
+
+          <label>
+            Sexo / Modelo
+            <select id="sexo">
+              <option>Masculino</option>
+              <option>Feminino</option>
+              <option>Unissex</option>
+            </select>
+          </label>
+
+          <label>
+            Bind / Comando
+            <input id="bind" type="text" placeholder="Ex.: /e medico01 ou F3 > Uniformes" required />
+          </label>
+
+          <label class="full">
+            Observações
+            <textarea id="obs" rows="3" placeholder="Ex.: Uso exclusivo de médicos em serviço."></textarea>
+          </label>
+
+          <label class="full upload">
+            Foto da vestimenta
+            <input id="foto" type="file" accept="image/*" />
+            <div id="previewWrap" class="preview-wrap hidden">
+              <img id="preview" alt="Prévia da vestimenta" />
+            </div>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="primary-btn">Salvar vestimenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

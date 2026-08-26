@@ -1,0 +1,16 @@
+HOSPITAL ALBERT AINSTEIN - CATÁLOGO DE VESTIMENTAS
+
+Como usar:
+1. Extraia o arquivo ZIP.
+2. Abra o arquivo index.html no navegador.
+3. Clique em "+ Nova vestimenta".
+4. Informe nome, setor, sexo/modelo, bind/comando e escolha uma foto.
+5. Os dados ficam salvos no navegador usando localStorage.
+
+Arquivos:
+- index.html
+- style.css
+- script.js
+
+Observação:
+Este é um site local simples. Se quiser usar online, basta hospedar os 3 arquivos em qualquer hospedagem web.
